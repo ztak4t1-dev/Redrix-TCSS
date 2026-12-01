@@ -1,0 +1,24 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%Provider%
+CatalogFile=RedrixTcssMux.cat
+DriverVer=11/23/2026,0.1.3.0
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Redrix,NTamd64.10.0...26100
+
+[Redrix.NTamd64.10.0...26100]
+%Mux%=MuxInstall,ACPI\INTC105C
+
+; The RedrixTcss driver on the Redrix PMC parent controls the physical mux.
+[MuxInstall.NT]
+
+[MuxInstall.NT.Services]
+AddService=,2
+
+[Strings]
+Provider="REDRIX local development"
+Mux="REDRIX Intel PMC USB-C Mux (controlled by RedrixTcss)"
