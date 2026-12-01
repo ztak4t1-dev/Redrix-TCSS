@@ -1,0 +1,47 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%Provider%
+CatalogFile=RedrixTcss.cat
+DriverVer=11/23/2026,0.1.2.0
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Redrix,NTamd64.10.0...26100
+
+[Redrix.NTamd64.10.0...26100]
+%Pmc%=Install,ACPI\INTC1026
+%Iom%=Install,ACPI\INTC1079
+
+[DestinationDirs]
+DriverFiles=13
+[SourceDisksNames]
+1=%Media%,,,
+[SourceDisksFiles]
+RedrixTcss.sys=1
+[Install.NT]
+CopyFiles=DriverFiles
+[DriverFiles]
+RedrixTcss.sys
+[Install.NT.Services]
+AddService=RedrixTcss,0x2,Service
+[Service]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\RedrixTcss.sys
+AddReg=Parameters
+[Parameters]
+HKR,Parameters,ControlEnabled,0x00010003,0
+[Install.NT.Wdf]
+KmdfService=RedrixTcss,Wdf
+[Wdf]
+KmdfLibraryVersion=1.33
+[Strings]
+Provider="REDRIX local development"
+Pmc="REDRIX USB-C port controller (development)"
+Iom="REDRIX USB-C port status (development)"
+Media="REDRIX USB-C driver"
+ServiceName="REDRIX USB-C port control"

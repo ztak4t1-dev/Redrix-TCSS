@@ -1,0 +1,13 @@
+REDRIX Windows 11 USB-C 試験版 0.1.2
+
+BIOS情報がまだ用意されていない場合は、初回を含め最大5回、5秒間隔で照合します。
+02-Check.cmd の PmcBiosAttempts と IomBiosAttempts に試行回数が表示されます。
+PmcBiosStatus と IomBiosStatus の 0 は、それぞれの照合が成功したことを示します。
+
+Google Redrix、MrChromebox-2609.3、テスト署名が既に有効なWindows用です。実機での動作は導入後に確認してください。
+1. 開いている作業を保存し、REDRIXにこのドライブを接続します。まず439P9Hを外し、01-Install.cmdを右クリックして「管理者として実行」します。
+2. この試験版専用のコード署名証明書をローカルコンピューターのRootとTrustedPublisherに追加します。ドライバーはINTC1026とINTC1079で動作します。機器の既存ドライバーがこの2つにある場合は中断します。
+3. 最初に制御を止めた状態でECと左右のポート状態を読み、確認できた場合にだけ制御を有効にします。初回の読み取り確認が失敗した場合は記録を残し、試験版を取り消します。
+4. 「Port control enabled」が出たら、439P9Hを右側へ接続し、Windowsの「設定 → システム → ディスプレイ」で外部画面が増えるか、モニターのUSBハブが使えるかを確認します。接続したまま02-Check.cmdを管理者として実行してください。Thunderboltの確認にはThunderbolt対応の周辺機器を別途接続し、もう一度02-Check.cmdを実行します。
+5. 中止・削除は03-Undo.cmdを管理者として実行し、再起動します。試験版が追加したドライバーと専用証明書を取り除きます。試験版の機能が不安定な場合、ドライブを外してもC:\Program Files\REDRIX-TCSS-Trial\03-Undo.cmdから実行できます。通常起動が難しい場合はWindowsのセーフモードで実行してください。
+6. 出力は実行したフォルダーのresult-Install／result-Check／result-Undoから始まるテキストに保存されます。「restart」が表示された場合は再起動し、画面の指示に従ってください。表示とUSBハブ、Thunderboltはそれぞれ個別に動作を確認してください。
